@@ -193,6 +193,8 @@ APPS = [
 <li><b>The other parent or the helper:</b> a parent makes a code in Account › Invite someone. On their own phone, they sign in, tap "I have a code" and type it.</li>
 <li><b>A child's iPad:</b> make a code for that child, then on the iPad open ChoreJar, tap "Use a family code" and scan or type it.</li>
 <li>Codes work once and last 7 days. If one has expired, make a new one.</li></ul>
+<h2>Reminders</h2>
+<p>Turn them on in Account › Reminders, on each grown-up's own phone. Pick a time, and ChoreJar nudges you on days nothing's been ticked yet, plus on the last day of the week while chores are still short, before the week closes. If no reminder comes, check that notifications are allowed for ChoreJar in your phone's Settings. A child's iPad never gets reminders.</p>
 <h2>New phone</h2>
 <p>Install ChoreJar and sign in the same way as before. Your family is waiting: nothing is kept only on the old phone.</p>'''),
   dict(slug="rentreceiptbook", who_title="For small, private landlords.", name="Rent Receipt Book", subtitle="Landlord rent ledger & tracker",

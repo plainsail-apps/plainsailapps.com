@@ -134,7 +134,7 @@ APPS = [
 <h2>Progress</h2>
 <p>Each device keeps its own progress, so two children with their own iPads each have their own animals and stars.</p>'''),
   dict(slug="aigovernanceprep", who_title="For anyone sitting the AIGP exam.", name="AI Governance Prep", subtitle="AIGP exam practice questions",
-       platforms="iPhone", ios_only=True, app_store_url="https://apps.apple.com/app/id6835309686",
+       platforms="iPhone", ios_only=True, app_store_url="https://apps.apple.com/app/id6835309686", rate_audience="AIGP candidates",
        accent="#0957EC", soft="#E3ECFD", icon=None, icon_svg="shield",
        short="500 original, scenario-based questions mapped to the current AIGP Body of Knowledge, with an explanation for every right and wrong answer. Practise by domain, work through six illustrated case studies, or sit full two-part mock exams.",
        chips=["Works offline", "30 free questions", "Multi-select questions", "Two-part mock exams"],
@@ -503,9 +503,12 @@ SUBSCRIPTION_HELP = '''<h2>Subscriptions</h2>
 <li><b>Refunds</b> are handled by Apple or Google under their own policies.</li></ul>'''
 
 def support(a):
+    # Plain, unincentivised App Store rating link (same ask for everyone, per Apple 5.6.1).
+    rate = (f'<p>Finding {a["name"]} useful? A rating on the App Store helps other {a["rate_audience"]} find it. '
+            f'<a href="{a["app_store_url"]}?action=write-review">Rate {a["name"]}</a></p>\n') if a.get("rate_audience") else ""
     return doc(f"{a['name']}: Support", f"Help and support for {a['name']}.", f"""<h1>{a['name']}: Support</h1>
 <p>Need help, found a problem or have a suggestion? Email <a href="mailto:{EMAIL}?subject={a['name'].replace(' ','%20')}">{EMAIL}</a> and include the app name, your device and what happened. We usually reply within two working days.</p>
-{a.get("support_sections") or SUBSCRIPTION_HELP}
+{rate}{a.get("support_sections") or SUBSCRIPTION_HELP}
 <h2>Your data</h2>
 <p>{a.get("support_data", "Your data stays on your device. We can't see it, so we can't recover it if the app is deleted.")} Read the <a href="{'/' + a['slug'] + '/privacy' if a.get('privacy_ready', True) else '/privacy.html'}">privacy policy</a>.</p>
 {f'<p class="muted">{a["disclaimer"]}</p>' if a['disclaimer'] else ""}""", a)

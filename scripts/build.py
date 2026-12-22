@@ -119,11 +119,11 @@ APPS = [
        who="Children who enjoy puzzles, from early readers to confident solvers, and the parents who want a game with no ads, no chat and nothing to sign up for. Easy starts with one block at a time; Hard asks for real planning.",
        prices=[("Free", "$0", "", "Every animal and every puzzle, on every difficulty.")],
        price_title="Free to play. Nothing to buy.", free_now=True,
-       price_note="A paid version is planned for later, after a period of testing. There is nothing to buy in the app today.",
+       price_note="A paid version is planned for later, after a period of testing. Everyone who installs before then keeps everything free. There is nothing to buy in the app today.",
        faq=[("Is it safe for my child?", "Yes. There are no ads, no chat, no accounts and no links out of the game, and nothing is collected. There is nothing to buy in the app."),
             ("Do we need an account or the internet?", "No. Open the app and play. It works offline."),
             ("Where is progress kept?", "Only on the device. Each child's iPad keeps its own progress, and deleting the app deletes it."),
-            ("Is it really free?", "Yes. Every animal and every puzzle is free, with no ads. A paid version is planned for later, after a period of testing.")],
+            ("Is it really free?", "Yes. Every animal and every puzzle is free, with no ads. A paid version is planned for later, after a period of testing. Everyone who installs before then keeps everything free.")],
        disclaimer="",
        what="a sliding-block puzzle game for children",
        stored="puzzle progress, stars, best moves and the sound setting",
@@ -132,7 +132,7 @@ APPS = [
        extra="",
        support_data="Progress is kept only on the device. We can't see it, so we can't recover it if the app is deleted.",
        support_sections='''<h2>Cost</h2>
-<p>Hop Home is free and there is nothing to buy in the app. A paid version is planned for later, after a period of testing.</p>
+<p>Hop Home is free and there is nothing to buy in the app. A paid version is planned for later, after a period of testing. Everyone who installs before then keeps everything free.</p>
 <h2>Progress</h2>
 <p>Each device keeps its own progress, so two children with their own iPads each have their own animals and stars.</p>'''),
   dict(slug="aigovernanceprep", who_title="For anyone sitting the AIGP exam.", name="AI Governance Prep", subtitle="AIGP exam practice questions",

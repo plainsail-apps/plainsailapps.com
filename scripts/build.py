@@ -100,37 +100,36 @@ APPS = [
   dict(slug="hophome", who_title="For children who like puzzles, and their grown-ups.", name="Hop Home", subtitle="A sliding-block puzzle for kids",
        accent="#C8381F", soft="#FBE6E1", icon=None, icon_svg="house",
        status="In testing", platforms="iPhone & iPad", ios_only=True, store_label="In testing for",
-       cta="Hop Home is in testing now, on iPhone and iPad.", own_faq_only=True, updated="23 November 2026",
-       short="Slide the blocks out of the way so each trapped animal can hop home. Easy, Medium and Hard puzzles, each with its own ten animals to rescue.",
-       chips=["No ads, no tracking", "Easy, Medium and Hard", "Works offline"],
+       cta="Hop Home is in testing now, on iPhone and iPad.", own_faq_only=True, updated="22 December 2026",
+       short="Slide the blocks out of the way so each trapped animal can hop home. Easy, Medium, Hard and Extra Hard puzzles, with 30 animals to rescue in each.",
+       chips=["No ads, no tracking", "Easy to Extra Hard", "Works offline"],
        h1="Clear the blocks. Bring them home.",
        lead="A friendly sliding-block puzzle. Each animal is stuck behind the blocks: slide them out of the way, one at a time, and help it hop all the way home.",
-       price_line="In testing on iPhone and iPad",
+       price_line="Free, with nothing to buy. In testing on iPhone and iPad",
        shots=[],
        features=[("house", "Bring the animals home", "Slide each block out through its own gate and the animal hops home."),
-                 ("chart", "Easy, Medium and Hard", "Three difficulties, each with its own set of ten animals."),
+                 ("chart", "Easy to Extra Hard", "Four difficulties, each with 30 animals to rescue."),
                  ("target", "Stars for fewest moves", "Solve a puzzle in the fewest moves for three stars, then try to beat your best."),
                  ("book", "My animals", "A map of every animal rescued, and any finished puzzle can be played again."),
                  ("bulb", "Help when stuck", "A hint shows the next move, and a gentle clue appears if a puzzle stalls."),
                  ("ad-off", "No ads, no tracking", "No adverts, no accounts and nothing collected. Progress stays on the device.")],
        who="Children who enjoy puzzles, from early readers to confident solvers, and the parents who want a game with no ads, no chat and nothing to sign up for. Easy starts with one block at a time; Hard asks for real planning.",
-       prices=[("Free", "$0", "", "The first three animals in each difficulty."),
-               ("Full game", "$3.99", "once", "Every animal and every puzzle. No subscription.", "One-time")],
-       price_note="Planned launch pricing in US dollars; your store shows your local price. The full game is a single one-time purchase, made by a grown-up.",
-       faq=[("Is it safe for my child?", "Yes. There are no ads, no chat, no accounts and no links out of the game, and nothing is collected. The purchase and the difficulty settings sit behind a grown-ups check."),
+       prices=[("Free", "$0", "", "Every animal and every puzzle, on every difficulty.")],
+       price_title="Free to play. Nothing to buy.", free_now=True,
+       price_note="A paid version is planned for later, after a period of testing. There is nothing to buy in the app today.",
+       faq=[("Is it safe for my child?", "Yes. There are no ads, no chat, no accounts and no links out of the game, and nothing is collected. There is nothing to buy in the app."),
             ("Do we need an account or the internet?", "No. Open the app and play. It works offline."),
             ("Where is progress kept?", "Only on the device. Each child's iPad keeps its own progress, and deleting the app deletes it."),
-            ("How do I restore the full game on a new device?", 'Open the grown-ups area in the app and tap Restore purchase. <a href="/hophome/support">More help</a>')],
+            ("Is it really free?", "Yes. Every animal and every puzzle is free, with no ads. A paid version is planned for later, after a period of testing.")],
        disclaimer="",
        what="a sliding-block puzzle game for children",
        stored="puzzle progress, stars, best moves and the sound setting",
-       children="Hop Home is made for children. It collects no information from anyone, child or adult: there are no accounts, no analytics, no advertising and no links out of the app. The purchase and the settings are behind a grown-ups check.",
+       children="Hop Home is made for children. It collects no information from anyone, child or adult: there are no accounts, no analytics, no advertising and no links out of the app. There is nothing to buy in the app.",
+       purchases="The app is free and has nothing to buy. If a paid version is added later, this policy will be updated first.",
        extra="",
        support_data="Progress is kept only on the device. We can't see it, so we can't recover it if the app is deleted.",
-       support_sections='''<h2>The full game</h2>
-<ul><li><b>Restore on a new device:</b> open the grown-ups area in the app and tap Restore purchase, signed in with the Apple ID that bought it.</li>
-<li><b>Ask to Buy:</b> if your child's Apple ID uses Ask to Buy, the purchase waits for a parent's approval.</li>
-<li><b>Refunds</b> are handled by Apple under its own policies.</li></ul>
+       support_sections='''<h2>Cost</h2>
+<p>Hop Home is free and there is nothing to buy in the app. A paid version is planned for later, after a period of testing.</p>
 <h2>Progress</h2>
 <p>Each device keeps its own progress, so two children with their own iPads each have their own animals and stars.</p>'''),
   dict(slug="aigovernanceprep", who_title="For anyone sitting the AIGP exam.", name="AI Governance Prep", subtitle="AIGP exam practice questions",
@@ -429,7 +428,7 @@ def app_page(a):
                       f'<div class="amt">{amt}<small>{" " + per if per else ""}</small></div><p>{html.escape(desc)}</p></div>')
         prices = f"""
   <section class="section" id="pricing"><div class="wrap">
-    <h2>Start free. Upgrade when you need more.</h2>
+    <h2>{html.escape(a.get("price_title", "Start free. Upgrade when you need more."))}</h2>
     <div class="prices">{cells}</div>
     <p class="fine">{html.escape(a['price_note'])}</p>
   </div></section>"""
@@ -490,7 +489,7 @@ def privacy(a):
 <p>Nothing. The app has no accounts, no analytics, no advertising and no server. Everything you enter, including {a['stored']}, is stored only on your device. It is deleted when you delete the app.</p>
 {f"<p>{a['extra']}</p>" if a['extra'] else ""}
 <h2>Purchases</h2>
-<p>Subscriptions and purchases are handled entirely by Apple (App Store) or Google (Google Play). We do not receive your name, email address or payment details. The app only asks the store whether your purchase is active.</p>
+<p>{a.get("purchases", "Subscriptions and purchases are handled entirely by Apple (App Store) or Google (Google Play). We do not receive your name, email address or payment details. The app only asks the store whether your purchase is active.")}</p>
 <h2>Children</h2>
 <p>{a.get("children", "The app is intended for adults and does not knowingly collect information from anyone.")}</p>
 <h2>Changes</h2>

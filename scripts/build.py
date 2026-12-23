@@ -98,44 +98,46 @@ APPS = [
        disclaimer="FinanceKids is an educational game. It does not handle real money or give financial advice.",
        what="", stored="", extra=""),
   dict(slug="hophome", who_title="For children who like puzzles, and their grown-ups.", name="Hop Home", subtitle="A sliding-block puzzle for kids",
-       accent="#C8381F", soft="#FBE6E1", icon=None, icon_svg="house",
+       accent="#C8381F", soft="#FBE6E1", icon="icon.webp",
        status="In testing", platforms="iPhone & iPad", ios_only=True, store_label="In testing for",
-       cta="Hop Home is in testing now, on iPhone and iPad.", own_faq_only=True, updated="23 November 2026",
-       short="Slide the blocks out of the way so each trapped animal can hop home. Easy, Medium and Hard puzzles, each with its own ten animals to rescue.",
-       chips=["No ads, no tracking", "Easy, Medium and Hard", "Works offline"],
+       cta="Hop Home is in testing now, on iPhone and iPad.", own_faq_only=True, updated="22 December 2026",
+       short="Slide the blocks out of the way so each trapped animal can hop home. Easy, Medium, Hard and Extra Hard puzzles, with 30 animals to rescue in each.",
+       chips=["No ads, no tracking", "Easy to Extra Hard", "Works offline"],
        h1="Clear the blocks. Bring them home.",
        lead="A friendly sliding-block puzzle. Each animal is stuck behind the blocks: slide them out of the way, one at a time, and help it hop all the way home.",
-       price_line="In testing on iPhone and iPad",
-       shots=[],
+       price_line="Free, with nothing to buy. In testing on iPhone and iPad",
+       shots=[("screen-1.webp", "Ready to play", "Pick up where you left off, or try today's puzzle."),
+              ("screen-2.webp", "Clear the blocks", "Slide each block out through the gate that matches it."),
+              ("screen-3.webp", "Stars for fewest moves", "Every solved puzzle takes the animal one step closer to home."),
+              ("screen-4.webp", "My animals", "See every animal rescued, and replay any finished puzzle.")],
        features=[("house", "Bring the animals home", "Slide each block out through its own gate and the animal hops home."),
-                 ("chart", "Easy, Medium and Hard", "Three difficulties, each with its own set of ten animals."),
+                 ("chart", "Easy to Extra Hard", "Four difficulties, each with 30 animals to rescue."),
                  ("target", "Stars for fewest moves", "Solve a puzzle in the fewest moves for three stars, then try to beat your best."),
                  ("book", "My animals", "A map of every animal rescued, and any finished puzzle can be played again."),
                  ("bulb", "Help when stuck", "A hint shows the next move, and a gentle clue appears if a puzzle stalls."),
                  ("ad-off", "No ads, no tracking", "No adverts, no accounts and nothing collected. Progress stays on the device.")],
        who="Children who enjoy puzzles, from early readers to confident solvers, and the parents who want a game with no ads, no chat and nothing to sign up for. Easy starts with one block at a time; Hard asks for real planning.",
-       prices=[("Free", "$0", "", "The first three animals in each difficulty."),
-               ("Full game", "$3.99", "once", "Every animal and every puzzle. No subscription.", "One-time")],
-       price_note="Planned launch pricing in US dollars; your store shows your local price. The full game is a single one-time purchase, made by a grown-up.",
-       faq=[("Is it safe for my child?", "Yes. There are no ads, no chat, no accounts and no links out of the game, and nothing is collected. The purchase and the difficulty settings sit behind a grown-ups check."),
+       prices=[("Free", "$0", "", "Every animal and every puzzle, on every difficulty.")],
+       price_title="Free to play. Nothing to buy.", free_now=True,
+       price_note="A paid version is planned for later, after a period of testing. Everyone who installs before then keeps everything free. There is nothing to buy in the app today.",
+       faq=[("Is it safe for my child?", "Yes. There are no ads, no chat, no accounts and no links out of the game, and nothing is collected. There is nothing to buy in the app."),
             ("Do we need an account or the internet?", "No. Open the app and play. It works offline."),
             ("Where is progress kept?", "Only on the device. Each child's iPad keeps its own progress, and deleting the app deletes it."),
-            ("How do I restore the full game on a new device?", 'Open the grown-ups area in the app and tap Restore purchase. <a href="/hophome/support">More help</a>')],
+            ("Is it really free?", "Yes. Every animal and every puzzle is free, with no ads. A paid version is planned for later, after a period of testing. Everyone who installs before then keeps everything free.")],
        disclaimer="",
        what="a sliding-block puzzle game for children",
        stored="puzzle progress, stars, best moves and the sound setting",
-       children="Hop Home is made for children. It collects no information from anyone, child or adult: there are no accounts, no analytics, no advertising and no links out of the app. The purchase and the settings are behind a grown-ups check.",
+       children="Hop Home is made for children. It collects no information from anyone, child or adult: there are no accounts, no analytics, no advertising and no links out of the app. There is nothing to buy in the app.",
+       purchases="The app is free and has nothing to buy. If a paid version is added later, this policy will be updated first.",
        extra="",
        support_data="Progress is kept only on the device. We can't see it, so we can't recover it if the app is deleted.",
-       support_sections='''<h2>The full game</h2>
-<ul><li><b>Restore on a new device:</b> open the grown-ups area in the app and tap Restore purchase, signed in with the Apple ID that bought it.</li>
-<li><b>Ask to Buy:</b> if your child's Apple ID uses Ask to Buy, the purchase waits for a parent's approval.</li>
-<li><b>Refunds</b> are handled by Apple under its own policies.</li></ul>
+       support_sections='''<h2>Cost</h2>
+<p>Hop Home is free and there is nothing to buy in the app. A paid version is planned for later, after a period of testing. Everyone who installs before then keeps everything free.</p>
 <h2>Progress</h2>
 <p>Each device keeps its own progress, so two children with their own iPads each have their own animals and stars.</p>'''),
   dict(slug="aigovernanceprep", who_title="For anyone sitting the AIGP exam.", name="AI Governance Prep", subtitle="AIGP exam practice questions",
        platforms="iPhone", ios_only=True, app_store_url="https://apps.apple.com/app/id6835309686", rate_audience="AIGP candidates",
-       accent="#0957EC", soft="#E3ECFD", icon=None, icon_svg="shield",
+       accent="#0957EC", soft="#E3ECFD", icon="icon.webp",
        short="500 original, scenario-based questions mapped to the current AIGP Body of Knowledge, with an explanation for every right and wrong answer. Practise by domain, work through six illustrated case studies, or sit full two-part mock exams.",
        chips=["Works offline", "30 free questions", "Multi-select questions", "Two-part mock exams"],
        h1="Walk into the AIGP exam ready.",
@@ -164,14 +166,17 @@ APPS = [
        stored="your answers, scores, flagged questions and mock exam results", extra=""),
   dict(slug="chorejar", who_title="For parents who want help around the house.", name="ChoreJar", subtitle="Chores & pocket money for families",
        platforms="iPhone", ios_only=True,
-       accent="#C1305F", soft="#FBE3EA", icon=None, icon_svg="jar",
+       accent="#C1305F", soft="#FBE3EA", icon="icon.webp",
        privacy_custom=True, own_faq_only=True,
        short="A chore chart and a pocket-money jar in one. Grown-ups tick the jobs, the week pays out by the rules you set, and every phone in the family stays in step.",
        chips=["Free, no ads", "The whole family in step", "Kids look, grown-ups tick"],
        h1="Chores done. Pocket money earned.",
        lead="A chore chart and a pocket-money jar in one. Grown-ups tick the jobs, the week pays out by the rules you set, and each child sees their week on their own look-only screen.",
        price_line="Free · coming soon to the App Store",
-       shots=[],   # new screens from the simulator in phase 6 (the old Dad Bank ones showed a PIN the app no longer has)
+       shots=[("screen-1.webp", "Today's chores", "Ask your child, then tick it off."),
+              ("screen-2.webp", "The whole week", "See what's done, and fill in a day you missed."),
+              ("screen-3.webp", "A passbook each", "The balance, the savings goal and every bit of money in or out."),
+              ("screen-4.webp", "What your child sees", "A jar that fills with every tick, on their own look-only screen.")],
        features=[("check", "Tick in a second", "The app opens on today's chores. Ask your child, then tick it off."),
                  ("coin", "Pay by your rules", "A weekly amount when the chores are done, or earn it chore by chore, with bonuses and house rules."),
                  ("jar", "A passbook for every child", "Money in, money out, the balance and a savings goal in one place."),
@@ -193,6 +198,8 @@ APPS = [
 <li><b>The other parent or the helper:</b> a parent makes a code in Account › Invite someone. On their own phone, they sign in, tap "I have a code" and type it.</li>
 <li><b>A child's iPad:</b> make a code for that child, then on the iPad open ChoreJar, tap "Use a family code" and scan or type it.</li>
 <li>Codes work once and last 7 days. If one has expired, make a new one.</li></ul>
+<h2>Reminders</h2>
+<p>Turn them on in Account › Reminders, on each grown-up's own phone. Pick a time, and ChoreJar nudges you on days nothing's been ticked yet, plus on the last day of the week while chores are still short, before the week closes. If no reminder comes, check that notifications are allowed for ChoreJar in your phone's Settings. A child's iPad never gets reminders.</p>
 <h2>New phone</h2>
 <p>Install ChoreJar and sign in the same way as before. Your family is waiting: nothing is kept only on the old phone.</p>'''),
   dict(slug="rentreceiptbook", who_title="For small, private landlords.", name="Rent Receipt Book", subtitle="Landlord rent ledger & tracker",
@@ -225,7 +232,7 @@ APPS = [
        stored="the properties, tenants, payments, receipts and signature you enter",
        extra="If you turn on reminders, the app schedules notifications on your device; nothing is sent to us. If you export a backup file, it is created on your device and goes only where you choose to send or save it."),
   dict(slug="fermata", who_title="For anyone learning an instrument.", name="Fermata: Practice Log", subtitle="Practice timer & log for musicians",
-       accent="#8A5A00", soft="#FBF0D9", icon=None, icon_svg="note",
+       accent="#8A5A00", soft="#FBF0D9", icon="icon.webp",
        short="Tap to start timing your practice, tap to stop. See your streak, your weekly totals and a calendar of the days you played.",
        chips=["One-tap timer", "Streaks", "Weekly totals"],
        h1="Practise more. Know you did.",
@@ -427,7 +434,7 @@ def app_page(a):
                       f'<div class="amt">{amt}<small>{" " + per if per else ""}</small></div><p>{html.escape(desc)}</p></div>')
         prices = f"""
   <section class="section" id="pricing"><div class="wrap">
-    <h2>Start free. Upgrade when you need more.</h2>
+    <h2>{html.escape(a.get("price_title", "Start free. Upgrade when you need more."))}</h2>
     <div class="prices">{cells}</div>
     <p class="fine">{html.escape(a['price_note'])}</p>
   </div></section>"""
@@ -488,7 +495,7 @@ def privacy(a):
 <p>Nothing. The app has no accounts, no analytics, no advertising and no server. Everything you enter, including {a['stored']}, is stored only on your device. It is deleted when you delete the app.</p>
 {f"<p>{a['extra']}</p>" if a['extra'] else ""}
 <h2>Purchases</h2>
-<p>Subscriptions and purchases are handled entirely by Apple (App Store) or Google (Google Play). We do not receive your name, email address or payment details. The app only asks the store whether your purchase is active.</p>
+<p>{a.get("purchases", "Subscriptions and purchases are handled entirely by Apple (App Store) or Google (Google Play). We do not receive your name, email address or payment details. The app only asks the store whether your purchase is active.")}</p>
 <h2>Children</h2>
 <p>{a.get("children", "The app is intended for adults and does not knowingly collect information from anyone.")}</p>
 <h2>Changes</h2>

@@ -63,6 +63,9 @@ COMMON_FAQ = [
   ("Is it on iPad or Android?", "It launches on iPhone first, and iPhone apps can also be installed on an iPad from the App Store. Android and a full iPad version are planned."),
 ]
 
+# For an app that is on both stores.
+BOTH_STORES_FAQ = ("Is it on iPad or Android?", "Yes. It's on Google Play for Android phones and tablets, and the iPhone app can also be installed on an iPad from the App Store.")
+
 APPS = [
   dict(slug="financekids", who_title="For P1 to P5 children and their parents.", name="FinanceKids", subtitle="Money habits in 5 to 10 minutes, for primary school",
        accent="#5B52C7", soft="#ECEBFA", icon="icon.webp",
@@ -136,7 +139,8 @@ APPS = [
 <h2>Progress</h2>
 <p>Each device keeps its own progress, so two children with their own iPads each have their own animals and stars.</p>'''),
   dict(slug="aigovernanceprep", who_title="For anyone sitting the AIGP exam.", name="AI Governance Prep", subtitle="AIGP exam practice questions",
-       platforms="iPhone", ios_only=True, app_store_url="https://apps.apple.com/app/id6835309686", rate_audience="AIGP candidates",
+       platforms="iPhone & Android", app_store_url="https://apps.apple.com/app/id6835309686",
+       play_url="https://play.google.com/store/apps/details?id=com.compora.aigovernanceprep", rate_audience="AIGP candidates",
        accent="#0957EC", soft="#E3ECFD", icon="icon.webp",
        short="500 original, scenario-based questions mapped to the current AIGP Body of Knowledge, with an explanation for every right and wrong answer. Practise by domain, work through six illustrated case studies, or sit full two-part mock exams.",
        chips=["Works offline", "30 free questions", "Multi-select questions", "Two-part mock exams"],
@@ -154,12 +158,12 @@ APPS = [
                  ("copy", "Six illustrated case studies", "Follow AI systems through their lifecycle, scene by scene, then answer exam-style questions."),
                  ("check", "Every answer explained", "Learn why the right answer is right and why the others are wrong."),
                  ("chart", "Progress by domain", "See your scores improve and where to spend your study time."),
-                 ("phone", "Study anywhere", "On your iPhone, and it works offline.")],
+                 ("phone", "Study anywhere", "On your iPhone, Android phone or tablet, and it works offline.")],
        who="People preparing for the IAPP AIGP certification: privacy, risk, compliance, legal and technology professionals who need to understand how AI is governed. Questions for ISACA's AAISM and AAIA exams will be added to the same app later.",
        prices=[("Free", "$0", "", "30 sample questions across all four domains."),
                ("Monthly", "$9.99", "/month", "Every question, every mock exam."),
                ("3 months", "$24.99", "", "Enough time to prepare, at a lower price.", "Best value")],
-       price_note="Prices in US dollars; your store shows your local price. Subscriptions renew automatically and can be cancelled in your App Store settings.",
+       price_note="Prices in US dollars; your store shows your local price. Subscriptions renew automatically and can be cancelled in your App Store or Google Play account.",
        faq=[("Are these real exam questions?", "No. Every question is original and written for practice. We never use or copy questions from the real exam or the official practice exam.")],
        disclaimer="AI Governance Prep is an independent study aid and is not affiliated with, endorsed by or sponsored by the IAPP or ISACA. AIGP is a trademark of the IAPP; AAISM and AAIA are trademarks of ISACA.",
        what="practice questions and mock exams for AI governance certifications",
@@ -357,7 +361,7 @@ def index():
         <div class="app-id">{icon(a)}<div><strong>{a['name']}</strong><span>{html.escape(a['subtitle'])}</span></div></div>
         <p>{html.escape(a['short'])}</p>
         <div class="chips">{chips}</div>
-        <div class="status">{html.escape(a.get("status", "On the App Store" if a.get("app_store_url") else "Coming soon to the App Store" if a.get("ios_only") else "Coming soon to the App Store and Google Play"))}</div>
+        <div class="status">{html.escape(a.get("status", "On the App Store and Google Play" if a.get("play_url") else "On the App Store" if a.get("app_store_url") else "Coming soon to the App Store" if a.get("ios_only") else "Coming soon to the App Store and Google Play"))}</div>
         <div class="more">Explore {a['name']} →</div>
       </div>
       <div class="card-art" aria-hidden="true">{phone(a, 0)}</div>
@@ -394,7 +398,7 @@ def index():
     <div class="cols">
       <div><h3>Private by design</h3><p>No ads, no tracking, and no accounts in all but one app. What you type stays on your phone or tablet. Two exceptions say exactly what in their own policies: FinanceKids sends anonymous usage counts and a streak backup, and ChoreJar keeps a private family database so the whole family stays in step. <a href="/privacy.html" style="color:#fff">Read the privacy policy</a>.</p></div>
       <div><h3>Fair, clear pricing</h3><p>Try each app free first. Pay through the App Store, and cancel there whenever you like.</p></div>
-      <div><h3>iPhone first</h3><p>Every app launches on iPhone. iPad and Android versions are planned.</p></div>
+      <div><h3>iPhone first</h3><p>Every app launches on iPhone. AI Governance Prep is on Android too, and more Android and iPad versions are planned.</p></div>
     </div>
   </div></section>
 </main>
@@ -403,7 +407,8 @@ def index():
 def stores(a):
     if a.get("app_store_url"):
         out = f'<a class="store" href="{html.escape(a["app_store_url"])}"><small>Download on the</small>App Store</a>'
-        if not a.get("ios_only"): out += '<span class="store"><small>Coming soon to</small>Google Play</span>'
+        if a.get("play_url"): out += f'<a class="store" href="{html.escape(a["play_url"])}"><small>Get it on</small>Google Play</a>'
+        elif not a.get("ios_only"): out += '<span class="store"><small>Coming soon to</small>Google Play</span>'
         return out
     st = a.get("store_label", "Coming soon to")
     out = f'<span class="store"><small>{st} the</small>App Store</span>'
@@ -438,7 +443,7 @@ def app_page(a):
     <div class="prices">{cells}</div>
     <p class="fine">{html.escape(a['price_note'])}</p>
   </div></section>"""
-    faqs = a["faq"] + ([] if a.get("own_faq_only") else COMMON_FAQ) + ([] if a.get("own_faq_only") or a.get("free_now") else [("How do I restore a purchase or cancel?",
+    faqs = a["faq"] + ([] if a.get("own_faq_only") else COMMON_FAQ[:2] + [BOTH_STORES_FAQ] if a.get("play_url") else COMMON_FAQ) + ([] if a.get("own_faq_only") or a.get("free_now") else [("How do I restore a purchase or cancel?",
             f'Restore purchases is in the app\'s Settings. ' + ("Pro is a one-time purchase, so there is nothing to cancel. " if a.get("one_time") else ("Subscriptions are cancelled in your App Store account settings. " if a.get("ios_only") else "Subscriptions are cancelled in your App Store or Google Play account. ")) + f'<a href="/{s}/support">More help</a>')])
     faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{ans if '<a' in ans else html.escape(ans)}</p></details>" for q, ans in faqs)
     disc = f'<p class="disclaimer">{html.escape(a["disclaimer"])}</p>' if a["disclaimer"] else ""
@@ -476,8 +481,8 @@ def app_page(a):
   </div></section>
 
   <section class="cta"><div class="wrap">
-    <h2>{html.escape(a.get('cta', a['name'] + (' is on the App Store.' if a.get('app_store_url') else ' is coming soon to the App Store.' if a.get('ios_only') else ' is coming soon to the App Store and Google Play.')))}</h2>
-    {f'<a class="btn" href="{html.escape(a["app_store_url"])}">Download on the App Store</a>' if a.get('app_store_url') else ''}<a class="btn ghost" href="mailto:{EMAIL}?subject={a['name'].replace(' ', '%20')}">Ask us a question</a>
+    <h2>{html.escape(a.get('cta', a['name'] + (' is on the App Store and Google Play.' if a.get('play_url') else ' is on the App Store.' if a.get('app_store_url') else ' is coming soon to the App Store.' if a.get('ios_only') else ' is coming soon to the App Store and Google Play.')))}</h2>
+    {f'<a class="btn" href="{html.escape(a["app_store_url"])}">Download on the App Store</a>' if a.get('app_store_url') else ''}{f'<a class="btn" href="{html.escape(a["play_url"])}">Get it on Google Play</a>' if a.get('play_url') else ''}<a class="btn ghost" href="mailto:{EMAIL}?subject={a['name'].replace(' ', '%20')}">Ask us a question</a>
   </div></section>
 </main>
 """ + foot(f'<a href="/">All apps</a><a href="/{s}/support">{a["name"]} support</a>' + (f'<a href="/{s}/privacy">{a["name"]} privacy</a>' if a.get("privacy_ready", True) else ""))
